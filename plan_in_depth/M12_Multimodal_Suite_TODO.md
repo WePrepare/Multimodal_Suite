@@ -1,5 +1,9 @@
 # M12 — TODO · Multimodal Analysis Suite
 
+> **Completion: 0%** — 0 of 18 functional requirements met. **No repository.** The spec is written and, for several modules, reviewed; nothing is built. The requirement count is the spec's own, so this is a measure of scope ahead rather than of progress behind.
+>
+> _Method: `(met + ½ × partial) ÷ total`, counted from the spec, 2026-08-28. One measure applied the same way to all nineteen modules so they compare; it counts requirements, not screens or gates._
+
 Task list for taking **M12 — Multimodal Analysis Suite** to 100% of [M12_Multimodal_Suite.md](M12_Multimodal_Suite.md).
 
 > **This is the branch that holds the plan.** The `todo` branch carries the
@@ -14,6 +18,22 @@ Task list for taking **M12 — Multimodal Analysis Suite** to 100% of [M12_Multi
 - **Repo:** `Multimodal_Suite`
 
 Legend: ✅ done · 🟡 partly done · ⬜ not started
+
+---
+
+### 2026-10-05 — from the voice research (M11, Revision 2)
+
+- The audio M12 builds on is now planned in M11's Revision 2: browser VAD
+  (Silero), Groq `whisper-large-v3-turbo` with word timestamps, and WhisperX
+  alignment offline — the word timings the fluency features need come from
+  there.
+- **Trap 1 is already live.** M06's interim filler count (2026-10-04) counts
+  fillers in the browser recogniser's transcript, which deletes most of them,
+  so it is a floor; M06 says it as a count, never a judgement. A verbatim,
+  disfluency-preserving transcription is M12's choice and the 2026-10-04 sweep
+  did not cover it — it is this module's first research item.
+- The video side (gaze, head pose) stays as the spec has it — features
+  extracted in the browser (Trap 6); not re-researched.
 
 ---
 
