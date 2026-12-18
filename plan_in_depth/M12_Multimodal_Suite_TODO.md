@@ -73,7 +73,75 @@ platform's contracts — character offsets, per-fact provenance, permanent
 evidence — are more demanding than general-purpose tools assume, so integration
 usually costs more than reimplementing the one idea we actually wanted.
 
-_Nothing scouted for this module yet._
+### 2026-12-18 — verbatim transcription (Trap 1's first research item)
+
+**Question:** what produces a transcript that keeps "um" and "uh", so the
+lexical half of FR-12.2 is not counting an already-tidied text?
+
+**M11 already measured part of this** (`Voice_Engine/research/fillers/RESULTS.md`,
+2026-10-23, Groq `whisper-large-v3-turbo`, DisfluencySpeech, Apache-2.0):
+
+| Prompt | Fillers kept | Invented on clean clips |
+|---|---|---|
+| the question alone | 0 / 53 | 0 |
+| + OpenAI's example line ("Umm, let me think like, hmm...") | 3 / 53 | 0 |
+| + `SPOKEN_STYLE` ("Um, so, uh, let me think. Uh, okay, um, here's what I did.") | 35 / 53, then 30 / 44 on new clips | 0 |
+
+So a **prompt is a floor, not a fix**: about two in three kept, one in three
+still lost. M11 ships the third line. M12 must not treat its transcript's filler
+count as the truth, which is exactly why the acoustic detector (FR-12.2) is in
+the spec.
+
+**What else exists** (from a web search 2026-12-18; vendor and paper claims, not
+measured by us):
+
+- **CrisperWhisper** (nyrahealth; INTERSPEECH 2024) is a Whisper large-v3
+  fine-tune built for verbatim output with tighter word timestamps; its authors
+  report it beats Whisper on verbatim sets (AMI, TED-LIUM). **Licence on its model
+  card is cc-by-nc-4.0: non-commercial.** Fine for the project's research; a
+  blocker if M12 ever ships commercially. Needs a GPU for live use, so it
+  would be offline-only here (the same place WhisperX already sits). Not tried.
+- **Prompting hazards:** a study of non-native English ASR found an initial
+  prompt makes Whisper more likely to keep disfluencies but also to hallucinate
+  words not in the audio (arXiv 2503.06924). M11's check (0 invented on 20 clean
+  clips) is encouraging but is one American speaker.
+- **Fine-tuning helps lexical accuracy, not necessarily fillers:** a 2025 study
+  fine-tuning large-v3-turbo on L2 speech reached 5.5% WER, but the official
+  scoring strips "um"/"uh" before scoring, so it does not show better filler
+  output (arXiv 2506.04076).
+
+**What we should and should not conclude**
+
+- Lexical filler counts are a **lower bound** and every report that shows one
+  must say "at least" (M06 already does).
+- The **acoustic detector is the real fix** and its labelled data is the
+  bottleneck. Open data worth checking: **Speak & Improve 2025** (about 315 h of
+  L2 learner English, 55 h transcribed with disfluencies; arXiv 2506.04076) and
+  **IIITH-IED** (10 h of Indian-English lectures with filled pauses annotated).
+  Neither was inspected for licence or transcript conventions, and **Svarah**
+  (AI4Bharat, 9.6 h, 117 Indian speakers) is an ASR benchmark whose transcripts
+  may not keep fillers: confirm before using it. A public frame-level
+  filled-pause model exists only for Slovenian, Croatian and Serbian
+  (`classla/wav2vecbert2-filledPause`): the *setup* is borrowable (20 ms frames on
+  a wav2vec-style encoder), the weights are not.
+- Wav2vec2-style models reach F1 0.86 to 0.88 on frame-level disfluency in
+  *native* Switchboard speech (arXiv 2506.04076); that is the ceiling to expect,
+  not what we will get on accented speech. AC-12.6's 0.85 is therefore hard.
+
+**Still unmeasured (owed before FR-12.2 is built):**
+
+1. The `SPOKEN_STYLE` kept-rate on **real Indian-English interview answers**
+   from consenting students (M11 owes the same).
+2. "er", "ah", "hmm", which M11 did not measure.
+3. CrisperWhisper vs the prompted turbo on the same clips, offline.
+4. Whether Speak & Improve and IIITH-IED licences and transcripts let us train
+   the acoustic classifier before the 4 h hand-labelling (open decision 3).
+
+**Recommendation:** keep M11's prompted turbo as the live transcript; build the
+acoustic detector as the source of truth and report `detection_source` per
+instance as the spec already says; run (1) and (3) as one small offline
+comparison first, because that number decides whether acoustic-only detections
+really are 30 to 50% of the total.
 
 ---
 
