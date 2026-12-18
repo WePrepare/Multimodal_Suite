@@ -1,0 +1,11 @@
+===============================================================================
+  M12 — MULTIMODAL ANALYSIS SUITE · PORTS
+  Copied from the platform's PORTS.txt (single source of truth: Platform_Core).
+===============================================================================
+
+  MODULE  NAME                               API       WEB       PHASE  OWNER
+  M12     Multimodal Analysis Suite          8112      5212      3      E1+E3
+
+API port = 8100 + 12, web port = 5200 + 12. Never hard-code: the backend reads
+BACKEND_PORT, the frontend reads VITE_API_BASE. Route noun: `multimodal`
+(/v1/multimodal/...), the registry slug in ai_core.modules_meta.

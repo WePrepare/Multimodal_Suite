@@ -1,0 +1,41 @@
+{
+  "module": "M12",
+  "name": "Multimodal Analysis Suite",
+  "spec": "plan_in_depth/M12_Multimodal_Suite.md",
+  "repo": "https://github.com/WePrepare/Multimodal_Suite",
+  "owner": "E1+E3",
+  "phase": "3",
+  "ports": { "backend": 8112, "frontend": 5212 },
+  "core": {
+    "repo": "https://github.com/WePrepare/Platform_Core",
+    "version": "v0.43.1"
+  },
+
+  "_comment_depends_on": [
+    "M12 measures how an answer was said (voice, pauses, fillers) and how it was worded.",
+    "It needs M11 for the audio and the word timings. With no M11 it still measures the",
+    "language of a typed answer; it never reports a voice measure it did not make (Rule 2:",
+    "a missing dependency narrows scope, never quality, and never silently).",
+    "Override any base_url without editing this file: M11_BASE_URL=http://...",
+    "M13, M17, M18 and M19 are NOT listed: they read from M12 (or, for M18, are told by it).",
+    "Nothing M12 does waits on them."
+  ],
+  "depends_on": [
+    {
+      "module": "M11",
+      "name": "Voice & Conversation Engine",
+      "repo": "https://github.com/WePrepare/Voice_Engine",
+      "reason": "the audio of a spoken answer and when each word was said (word timings)",
+      "on_missing": "Your answer's wording is still analysed, but pace, pauses and fillers need the recording, so they are not shown until the voice engine is back.",
+      "base_url": "http://127.0.0.1:8111",
+      "health_path": "/health",
+      "required": false
+    }
+  ],
+
+  "_comment_feeds": [
+    "Spec header: M12 feeds M13 (delivery features), M17 (filler and pace evidence) and M19 (the delivery report).",
+    "None of them reads M12 yet. Each is wired by its owner, not from here."
+  ],
+  "feeds": []
+}
