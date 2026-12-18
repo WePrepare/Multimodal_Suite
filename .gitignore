@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+.env
+*.db-shm
+*.db-wal
+
+# Student audio and video features never belong in git (spec 6.5, EC-12.15)
+*.wav
+*.webm
+*.mp4
