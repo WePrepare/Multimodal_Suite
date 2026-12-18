@@ -1,14 +1,15 @@
 # M12 — TODO · Multimodal Analysis Suite
 
-> **Completion: 0%** — 0 of 18 functional requirements met. **No repository.** The spec is written and, for several modules, reviewed; nothing is built. The requirement count is the spec's own, so this is a measure of scope ahead rather than of progress behind.
+> **Completion: 6%** — 0 of 18 functional requirements met, 2 partly (FR-12.9, FR-12.10). **Scaffold only** (2026-12-18, PR #1): identity, the manifest and the `SignalCard` validity rule exist; no extractor does. The requirement count is the spec's own, so this is a measure of scope ahead rather than of progress behind.
 >
-> _Method: `(met + ½ × partial) ÷ total`, counted from the spec, 2026-08-28. One measure applied the same way to all nineteen modules so they compare; it counts requirements, not screens or gates._
+> _Method: `(met + ½ × partial) ÷ total`, counted from the spec, recounted 2026-12-18 (was 0% on 2026-08-28). One measure applied the same way to all nineteen modules so they compare; it counts requirements, not screens or gates._
 
 Task list for taking **M12 — Multimodal Analysis Suite** to 100% of [M12_Multimodal_Suite.md](M12_Multimodal_Suite.md).
 
-> **This is the branch that holds the plan.** The `todo` branch carries the
-> spec and this list and nothing else, so the module's own history stays
-> about its code. Sync it here when something lands.
+> **The plan now lives beside the code.** Until 2026-12-18 a `todo` branch held
+> the spec and this list alone; the remote has only `main` now, and
+> `plan_in_depth/` is on it next to `Backend/`. Update this list in the same PR
+> as the work it describes.
 
 > **Read this first when starting a session on M12.** It is the running state of
 > the module: what is done, what is next, and what is deliberately deferred.
@@ -18,6 +19,31 @@ Task list for taking **M12 — Multimodal Analysis Suite** to 100% of [M12_Multi
 - **Repo:** `Multimodal_Suite`
 
 Legend: ✅ done · 🟡 partly done · ⬜ not started
+
+---
+
+### 2026-12-18 — scaffold landed (PR #1)
+
+- `module.json` (API 8112, web 5212, Platform_Core `v0.43.1`, M11 optional with
+  an `on_missing` sentence), `PORTS.txt`, backend CI (needs the
+  `WEPREPARE_READ_TOKEN` secret, now set).
+- `enforce_access` is declared on the router (`ai_core.guard`), with `turn_id`
+  resolved to its owner through `m12_turn`. A gate test finds every
+  candidate-scoped route and refuses strangers.
+- `SignalCard` cannot be built as `scored` without test-retest r ≥ 0.6,
+  convergent r ≥ 0.4, ΔR² ≥ 0.02, a fairness report with no significant gap, and
+  a reviewer. `FairnessReport` is a **minimal guess** (`groups_checked`,
+  `significant_gap_after_correction`) because the spec names it and never
+  defines it — decide its real shape with the validity study.
+- `GET /v1/signals` returns `[]` and `GET /v1/candidates/{id}/baselines`
+  returns `not_measured`. The rest of spec §7 is deliberately unregistered until
+  the feature behind each route exists.
+- **Open:** the spec puts `/v1/signals` and `/v1/candidates/...` outside the
+  `multimodal` noun. The shell routes by the first segment after `/v1`, so these
+  may collide with other modules. Settle it before a frontend calls them
+  (`/v1/multimodal/signals` is the clean form, and needs a spec amendment).
+- **Next:** the verbatim-transcription research item (section 0, Trap 1), then
+  FR-12.2 / FR-12.4, the P0 that carries the module's name.
 
 ---
 
@@ -55,14 +81,13 @@ _Nothing scouted for this module yet._
 
 | | |
 |---|---|
-| Status | **Not started.** No code exists — no backend, no frontend, no tests. |
+| Status | **Scaffold only.** A backend skeleton with identity, the manifest and the `SignalCard` rule, and 18 passing tests. No extractor, no frontend. |
 | Spec | Written, and the source of every row below. |
 | Scope | 18 functional requirements (15 of them P0), 12 acceptance metrics (5 release-blocking), 15 edge cases. |
 
-Everything below is ⬜ because nothing is built. That is the honest state and
-it is worth writing down rather than leaving three sections saying
-_To fill in._ — the point of this list is that the next session can start from
-it instead of re-reading a six-hundred-line spec.
+Rows are ⬜ unless something real backs them. The scaffold backs only the rows
+marked 🟡 below. The point of this list is that the next session can start
+from it instead of re-reading a six-hundred-line spec.
 
 ---
 
@@ -80,8 +105,8 @@ Spec §4, verbatim. This is the authoritative list.
 | FR-12.6 | ⬜ Extract visual features in-browser; upload vectors only | P0 |
 | FR-12.7 | ⬜ Per-user gaze calibration; no calibration → no gaze reporting | P0 |
 | FR-12.8 | ⬜ Quality gating: poor lighting/framing suppresses visual signals | P0 |
-| FR-12.9 | ⬜ Every signal carries a `disposition` (scored / coaching / diagnostic) | P0 |
-| FR-12.10 | ⬜ No signal reaches `scored` without a completed validity record | P0 |
+| FR-12.9 | 🟡 Every signal carries a `disposition` (scored / coaching / diagnostic) — required on `SignalCard`; no signal exists yet | P0 |
+| FR-12.10 | 🟡 No signal reaches `scored` without a completed validity record — enforced in the card type; no card is written yet | P0 |
 | FR-12.11 | ⬜ Late-fusion model with per-configuration variants for missing modalities | P0 |
 | FR-12.12 | ⬜ SHAP per-channel contribution for each session | P1 |
 | FR-12.13 | ⬜ Personal baselines after ≥3 sessions; typical-range bands before | P0 |
@@ -99,7 +124,7 @@ Spec §13. A **[GATE]** is release-blocking; the rest are tracked.
 
 | AC | | Target |
 |---|---|---|
-| AC-12.1 **[GATE]** | ⬜ No signal `scored` without a completed signal card | 100% |
+| AC-12.1 **[GATE]** | 🟡 No signal `scored` without a completed signal card — type-level gate tests pass; the 100% needs real cards in `docs/signals/` | 100% |
 | AC-12.2 **[GATE]** | ⬜ No emotion/personality/honesty inference anywhere | CI grep = 0 |
 | AC-12.3 **[GATE]** | ⬜ Visual signals excluded from the technical composite | architectural test |
 | AC-12.4 **[GATE]** | ⬜ Missing modality never rendered as a low score | UI test |
@@ -141,11 +166,11 @@ difference between a demo and a product.
 
 ## 5. Data model
 
-Spec §5 declares 7 types. None exist.
+Spec §5 declares 7 types. One exists.
 
 | Type | | |
 |---|---|---|
-| `SignalCard` | ⬜ | Not written |
+| `SignalCard` | ✅ | `models.py`, with the §6.8 thresholds as a validator. `FairnessReport` is a minimal stand-in |
 | `ProsodyFeatures` | ⬜ | Not written |
 | `DisfluencyFeatures` | ⬜ | Not written |
 | `LanguageFeatures` | ⬜ | Not written |
@@ -169,20 +194,22 @@ begin.
 
 ## 7. First moves
 
-When work begins, the order that has worked on M01 and M02:
+The order that has worked on M01 and M02. Steps 1 and 2 are done (2026-12-18).
 
-1. **The manifest and the ports.** `module.json` with `depends_on` declaring
+1. ✅ **The manifest and the ports.** `module.json` with `depends_on` declaring
    every upstream as OPTIONAL, each with an `on_missing` sentence a student
    can act on. Rule 2: a missing dependency narrows scope, never quality, and
    never silently.
-2. **Identity before endpoints.** Router-level `enforce_access` on
+2. ✅ **Identity before endpoints.** Router-level `enforce_access` on
    `ai_core.identity`, so no route can be written without it. A per-route
    check is the one somebody omits on the sixteenth endpoint, and the
    sixteenth endpoint is the one that leaks.
 3. **The P0 that carries the module's name**, not the easiest one.
-4. **Contract gates from the first commit** — every route has a client, every
+4. 🟡 **Contract gates from the first commit** — every route has a client, every
    hook has a screen, every response field is declared on the frontend. M01
-   shipped ten routes nobody could reach before these existed.
+   shipped ten routes nobody could reach before these existed. _Backend half
+   done: the stranger-refusal and router-guard gates run in CI. The
+   frontend half waits for a `Frontend/` folder._
 5. **A golden corpus before the third extraction fix**, not after. On M02 it
    found four real bugs within an hour of existing.
 
