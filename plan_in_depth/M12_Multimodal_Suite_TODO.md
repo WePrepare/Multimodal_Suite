@@ -22,6 +22,16 @@ Legend: ✅ done · 🟡 partly done · ⬜ not started
 
 ---
 
+### 2026-12-19 — filler comparison, step 2 done (harness check)
+
+M11's `probe.py`, run unchanged on DisfluencySpeech, kept **0 / 53, 3 / 53 and
+35 / 53** fillers for the three prompts, the same as M11's own table, and
+invented **0** fillers on 10 clean clips. Details and what was not reproduced
+(M11's word-error column) are in `M12_filler_comparison_plan.md` section 8a.
+Step 3 (annotator pilot) waits on the plan's four decisions (section 10).
+
+---
+
 ### 2026-12-18 — scaffold landed (PR #1)
 
 - `module.json` (API 8112, web 5212, Platform_Core `v0.43.1`, M11 optional with

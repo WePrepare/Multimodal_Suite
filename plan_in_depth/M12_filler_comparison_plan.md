@@ -78,7 +78,7 @@ Uncertainty: bootstrap over answers, 95% interval. With this sample, treat diffe
 ## 8. Order of work
 
 1. Get advisors' answer on section 4 (no recording before this).
-2. Run the M11 probe unchanged on DisfluencySpeech to confirm the harness (about an hour; one Groq key, paced).
+2. ✅ Run the M11 probe unchanged on DisfluencySpeech to confirm the harness (about an hour; one Groq key, paced). **Done 2026-12-18/19; see section 8a.**
 3. Write the annotation sheet and a 5-answer pilot with the two annotators; settle the marking rules.
 4. Record the 30 answers plus controls.
 5. Annotate; compute kappa; fix the reference.
@@ -86,6 +86,27 @@ Uncertainty: bootstrap over answers, 95% interval. With this sample, treat diffe
 7. Update the TODO and tell M11 either way.
 
 Steps 2 and 3 can start without any student audio.
+
+### 8a. Step 2 result: the harness reproduces M11 (2026-12-18/19)
+
+M11's `research/fillers/probe.py` was run unchanged (Groq `whisper-large-v3-turbo`, one key, paced, DisfluencySpeech, no student audio). Fillers kept, over the 30 clips that have fillers (53 in total):
+
+| Prompt | This run | M11's RESULTS.md |
+|---|---|---|
+| question alone | 0 / 53 | 0 / 53 |
+| + OpenAI example line | 3 / 53 | 3 / 53 |
+| + `SPOKEN_STYLE` | 35 / 53 | 35 / 53 |
+
+On the 10 clips with no fillers, all three prompts invented 0 fillers and none read the prompt back; word error was 9 / 174 (5.2%) for all three, so on clean speech the prompt does not change the words.
+
+So Arm A here is M11's prompted turbo at **about two in three kept**, and Arm B is the **0 of 53** baseline. The harness is fit to score the real answers in step 6.
+
+**Not reproduced:** M11's word-error figures (10.5%, 8.8%, 6.5%) are over the clips *with* fillers, and the first run crashed before saving them. The 5.2% above is controls only and is not comparable. This costs little, because step 6 scores the arms against human-marked fillers anyway.
+
+**For whoever reruns it:**
+- `probe.py` fetches signed Hugging Face links once, then downloads clips over about 5 minutes. The control clips came last and got **HTTP 403** (links had expired). Download every clip first, then call Groq.
+- Two full sweeps close together can leave `hear()` asleep for a long `retry-after` with nothing printed when output goes to a file. Use `python -u`, and run the 10 control clips alone (30 requests) if only they are missing.
+- Ten clean clips is a small control; zero invented is consistent with M11, not strong on its own.
 
 ## 9. Risks
 
